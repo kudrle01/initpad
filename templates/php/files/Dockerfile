@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.13.5-php8.3-alpine@sha256:8a84f4e33f207cc63a1b829a828bfdc1f0d665d503597d038e56118ffa4e364f AS base
+FROM dunglas/frankenphp:1.14.0-php8.3-alpine@sha256:9da795f599861c7d3ca4fdb265b64b0d051b2de9cacd6387f256ec589654f839 AS base
 WORKDIR /app
 COPY . .
 
