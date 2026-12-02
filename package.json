@@ -34,13 +34,13 @@
       "multer": "2.5.0"
     },
     "cacache": {
-      "glob": "14.0.3"
+      "glob": "14.0.7"
     },
     "@tufjs/models": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.10"
     },
-    "glob@>=9.0.0 <14.0.2": "14.0.4",
-    "minimatch@>=7.0.0 <11.0.1": "11.0.5",
+    "glob@>=9.0.0 <14.0.6": "14.0.7",
+    "minimatch@>=7.0.0 <11.0.8": "11.0.10",
     "@nestjs/cli": {
       "typescript": "$typescript"
     }
