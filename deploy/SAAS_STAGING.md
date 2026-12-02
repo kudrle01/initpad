@@ -40,8 +40,9 @@ Migrace se aplikovala, oba kontejnery jsou zdravé a kontrola závislostí proš
 Týž den staging přešel přes 0.2.31 na 0.2.32. Dne 21. listopadu 2026
 servíroval veřejný origin stagingu web shodný s čistým buildem tagu
 `initpad-v0.2.47`; datum přechodu, verze API a Agenta ani migrace zapsané
-nejsou (viz `PRODUCT_ROADMAP.md`). Od 0.2.32 `saas-check.sh` odmítne `INITPAD_PLATFORM_VERSION`, která
-neodpovídá checkoutu, a `index.html` se neukládá do cache (ADR-169).
+nejsou (viz `PRODUCT_ROADMAP.md`). Od 0.2.32 `saas-check.sh` odmítne
+`INITPAD_PLATFORM_VERSION`, která neodpovídá checkoutu, a `index.html` se
+neukládá do cache (ADR-169).
 
 ## Účty a hodnoty
 
