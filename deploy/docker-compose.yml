@@ -11,7 +11,7 @@ name: initpad
 
 services:
   postgres:
-    image: postgres:16-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment:
       POSTGRES_USER: initpad
       POSTGRES_PASSWORD: ${INITPAD_DB_PASSWORD:-initpad}
@@ -35,7 +35,7 @@ services:
   # variables at real S3 and can drop this service. The `minio` alias keeps
   # older .env files with INITPAD_ARTIFACT_S3_ENDPOINT=http://minio:9000 working.
   s3:
-    image: chrislusf/seaweedfs:4.53@sha256:ccad23e18639c8b98cee17e7100b95830a06077b56d8e5b006d6dcf8ec5e94a0
+    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
     command: server -dir=/data -s3 -s3.port=9000 -ip.bind=0.0.0.0 -volume.max=20
     environment:
       # The S3 gateway creates one admin identity from these two variables.
@@ -60,7 +60,7 @@ services:
   # One-shot: wait for the S3 gateway, create the PRIVATE artifact bucket, then exit.
   # It reuses the SeaweedFS image (`weed shell`), so no separate client image.
   s3-init:
-    image: chrislusf/seaweedfs:4.53@sha256:ccad23e18639c8b98cee17e7100b95830a06077b56d8e5b006d6dcf8ec5e94a0
+    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
     depends_on:
       s3: { condition: service_healthy }
     environment:
@@ -554,7 +554,7 @@ services:
     restart: unless-stopped
 
   static-web:
-    image: nginx:alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
+    image: nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
     depends_on: [fake-sftp]
     ports:
       - '${INITPAD_STATIC_WEB_PORT:-8085}:80'
@@ -575,7 +575,7 @@ services:
   # --- reverse proxy with automatic HTTPS (server installs only) -----------
 
   caddy:
-    image: caddy:2-alpine@sha256:78bd35025c7ba85961dd149ae670315129954e77abe2383ac47c89106b35ade9
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     profiles: ['server']
     ports:
       - '80:80'
