@@ -35,7 +35,7 @@ services:
   # variables at real S3 and can drop this service. The `minio` alias keeps
   # older .env files with INITPAD_ARTIFACT_S3_ENDPOINT=http://minio:9000 working.
   s3:
-    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
+    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
     command: server -dir=/data -s3 -s3.port=9000 -ip.bind=0.0.0.0 -volume.max=20
     environment:
       # The S3 gateway creates one admin identity from these two variables.
@@ -60,7 +60,7 @@ services:
   # One-shot: wait for the S3 gateway, create the PRIVATE artifact bucket, then exit.
   # It reuses the SeaweedFS image (`weed shell`), so no separate client image.
   s3-init:
-    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
+    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
     depends_on:
       s3: { condition: service_healthy }
     environment:

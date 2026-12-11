@@ -55,7 +55,7 @@ services:
   # S3-compatible object storage for verified build artifacts (ADR-059,
   # ADR-163), the same SeaweedFS gateway as the deploy/ stack.
   s3:
-    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
+    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
     command: server -dir=/data -s3 -s3.port=9000 -ip.bind=0.0.0.0 -volume.max=5
     environment:
       AWS_ACCESS_KEY_ID: ${INITPAD_DEV_S3_ACCESS_KEY_ID:-initpad}
@@ -72,7 +72,7 @@ services:
     networks: [platform]
 
   s3-init:
-    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
+    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
     depends_on:
       s3: { condition: service_healthy }
     entrypoint:
