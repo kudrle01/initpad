@@ -254,16 +254,16 @@
         },
         {
             "name": "nette/di",
-            "version": "v3.2.8",
+            "version": "v3.2.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/di.git",
-                "reference": "1cfb1c167930957d8dffde5e617e8173a6da5e2d"
+                "reference": "9421d5d77af9fbe9a8ba39f5edc3f0d14f1ee71c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/di/zipball/1cfb1c167930957d8dffde5e617e8173a6da5e2d",
-                "reference": "1cfb1c167930957d8dffde5e617e8173a6da5e2d",
+                "url": "https://api.github.com/repos/nette/di/zipball/9421d5d77af9fbe9a8ba39f5edc3f0d14f1ee71c",
+                "reference": "9421d5d77af9fbe9a8ba39f5edc3f0d14f1ee71c",
                 "shasum": ""
             },
             "require": {
@@ -324,9 +324,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/di/issues",
-                "source": "https://github.com/nette/di/tree/v3.2.8"
+                "source": "https://github.com/nette/di/tree/v3.2.9"
             },
-            "time": "2026-10-26T00:44:01+00:00"
+            "time": "2026-11-06T02:57:30+00:00"
         },
         {
             "name": "nette/http",
@@ -846,16 +846,16 @@
         },
         {
             "name": "tracy/tracy",
-            "version": "v2.12.2",
+            "version": "v2.12.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/tracy.git",
-                "reference": "2664bd9456cb745ff1fb0b31efa79fe2f411bef3"
+                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/tracy/zipball/2664bd9456cb745ff1fb0b31efa79fe2f411bef3",
-                "reference": "2664bd9456cb745ff1fb0b31efa79fe2f411bef3",
+                "url": "https://api.github.com/repos/nette/tracy/zipball/05919f5d793bc7eb938e5a9c1480495bb2385f97",
+                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97",
                 "shasum": ""
             },
             "require": {
@@ -868,9 +868,9 @@
             },
             "require-dev": {
                 "latte/latte": "^2.5 || ^3.0",
-                "nette/di": "^3.0",
+                "nette/di": "^3.1",
                 "nette/http": "^3.0",
-                "nette/mail": "^3.0 || ^4.0",
+                "nette/mail": "^3.1 || ^4.0",
                 "nette/phpstan-rules": "^1.0",
                 "nette/tester": "^2.6",
                 "nette/utils": "^3.0 || ^4.0",
@@ -921,9 +921,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/tracy/issues",
-                "source": "https://github.com/nette/tracy/tree/v2.12.2"
+                "source": "https://github.com/nette/tracy/tree/v2.12.3"
             },
-            "time": "2026-10-21T05:14:18+00:00"
+            "time": "2026-12-01T14:14:15+00:00"
         }
     ],
     "packages-dev": [
