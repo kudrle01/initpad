@@ -13,7 +13,7 @@
     "test": "node --test dist/*.test.js"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "fast-check": "^4.11.0"
   },
   "dependencies": {
