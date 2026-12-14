@@ -1,7 +1,7 @@
 # Platform web UI. Build context = repository root (npm workspaces monorepo):
 #   docker build -f apps/web/Dockerfile .
 # ---------------------------------------------------------------- build ----
-FROM mirror.gcr.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
+FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /repo
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
@@ -11,7 +11,7 @@ COPY apps/web apps/web
 RUN npm run build --workspace @initpad/web
 
 # -------------------------------------------------------------- runtime ----
-FROM mirror.gcr.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM mirror.gcr.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 # Installed packages take the fixes Alpine published after the base image.
 RUN apk upgrade --no-cache
 COPY apps/web/nginx-main.conf /etc/nginx/nginx.conf
