@@ -13,3 +13,40 @@ vulnerabilities:
       - usr/local/libexec/docker/cli-plugins/docker-compose
     statement: Denial of service through crafted HTML in x/net/html; Compose never parses HTML.
     expired_at: 2027-01-15
+  # Compose 5.8.1, the newest release (Docker CLI 29.10.2 image of 16 December
+  # 2026), is built with Go 1.27.4 and golang.org/x/net 0.60.0. The fixes ship
+  # in Go 1.27.5 and x/net 0.64.0; on 18 December 2026 docker/compose main has
+  # Go 1.27.5 but no release. The Supervisor runs Compose only against the
+  # local Docker socket with operator-owned files: it serves no HTTP, uses no
+  # proxy and leaves image pulls to the daemon. Remove once a Docker CLI image
+  # ships a Compose built with the fixes.
+  - id: CVE-2026-97044
+    paths:
+      - usr/local/libexec/docker/cli-plugins/docker-compose
+    statement: Excessive work in IDNA/Punycode for long DNS labels; Compose resolves no untrusted host names.
+    expired_at: 2027-01-15
+  - id: CVE-2026-97047
+    paths:
+      - usr/local/libexec/docker/cli-plugins/docker-compose
+    statement: Quadratic HTTP/2 trailer deduplication in a server; Compose serves no HTTP/2.
+    expired_at: 2027-01-15
+  - id: CVE-2026-97048
+    paths:
+      - usr/local/libexec/docker/cli-plugins/docker-compose
+    statement: Allocations in MIME media type parsing; Compose parses no untrusted HTTP or multipart headers.
+    expired_at: 2027-01-15
+  - id: CVE-2026-97049
+    paths:
+      - usr/local/libexec/docker/cli-plugins/docker-compose
+    statement: Large Content-Disposition header pinned in memory by mime/multipart; Compose reads no multipart input.
+    expired_at: 2027-01-15
+  - id: CVE-2026-97050
+    paths:
+      - usr/local/libexec/docker/cli-plugins/docker-compose
+    statement: Allocation amplification in encoding/json legacy error semantics; Compose decodes JSON only from the local Docker daemon.
+    expired_at: 2027-01-15
+  - id: CVE-2026-97053
+    paths:
+      - usr/local/libexec/docker/cli-plugins/docker-compose
+    statement: HTTP/2 negotiated with an HTTPS proxy; Compose talks to the Docker daemon over a Unix socket without a proxy.
+    expired_at: 2027-01-15
