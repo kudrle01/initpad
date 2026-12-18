@@ -1,7 +1,7 @@
 # Platform API. Build context = repository root (npm workspaces monorepo):
 #   docker build -f apps/api/Dockerfile .
 # ---------------------------------------------------------------- build ----
-FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
+FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 # openssl: Prisma detects the SSL version at install time and downloads the
 # matching engine binaries — without it the detection silently falls back to
 # openssl 1.1 and the engines fail to load at runtime.
@@ -16,7 +16,7 @@ COPY apps/api apps/api
 RUN npm run build --workspace @initpad/api
 
 # ------------------------------------------------ production dependencies ----
-FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS production-dependencies
+FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS production-dependencies
 RUN apk add --no-cache openssl
 WORKDIR /repo
 COPY package.json package-lock.json ./
@@ -36,7 +36,7 @@ RUN npm ci --omit=dev --workspace @initpad/api --include-workspace-root=false \
     && find node_modules/.prisma/client -name 'libquery_engine-*.so.node' | grep -q .
 
 # -------------------------------------------------------------- runtime ----
-FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 # Installed packages take the fixes Alpine published after the base image
 # (ADR-144). npm, npx, corepack and yarn are build tools with dependencies of
 # their own; the runtime never calls them, so the image does not ship them.
