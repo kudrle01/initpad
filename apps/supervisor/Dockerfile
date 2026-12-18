@@ -1,4 +1,4 @@
-FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
+FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /repo
 COPY package.json package-lock.json ./
 COPY apps/supervisor/package.json apps/supervisor/
@@ -9,7 +9,7 @@ COPY apps/supervisor apps/supervisor
 RUN npm run build --workspace @initpad/supervisor \
     && find apps/supervisor/dist -name '*.test.js*' -delete
 
-FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS production-dependencies
+FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS production-dependencies
 WORKDIR /repo
 COPY package.json package-lock.json ./
 COPY apps/supervisor/package.json apps/supervisor/
@@ -17,7 +17,7 @@ RUN npm ci --omit=dev --workspace @initpad/supervisor --include-workspace-root=f
 
 FROM mirror.gcr.io/library/docker:29.10.2-cli@sha256:7033d6e9290fd5ef08d3844decb87257ec87670a62865d5be57f8fa10bbb3a08 AS docker-cli
 
-FROM mirror.gcr.io/library/node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 LABEL org.opencontainers.image.title="InitPad Supervisor"
 LABEL org.opencontainers.image.description="Typed, signed and health-gated self-hosted updates"
 LABEL org.opencontainers.image.version="0.2.49"
