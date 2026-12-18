@@ -37,8 +37,8 @@
     "testEnvironment": "node"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1184.0",
-    "@aws-sdk/s3-request-presigner": "^3.1184.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "@nestjs/common": "^11.2.12",
     "@nestjs/core": "^11.2.12",
     "@nestjs/jwt": "^11.0.2",
@@ -64,7 +64,7 @@
     "dockerode": "^5.0.1",
     "handlebars": "^4.7.10",
     "libsodium-wrappers": "^0.8.4",
-    "nodemailer": "^10.6.3",
+    "nodemailer": "^10.6.6",
     "prisma": "^5.19.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
@@ -78,7 +78,7 @@
     "@types/cookie-parser": "^1.4.7",
     "@types/dockerode": "^4.0.2",
     "@types/jest": "^29.5.12",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/ssh2": "^1.15.0",
     "@types/tar-fs": "^2.0.4",
     "@types/tar-stream": "^3.1.5",
