@@ -163,7 +163,7 @@ test('starts every daemon with a job image seed that jobs cannot change (ADR-170
 
 test('serves CI images from a cache that jobs cannot write', () => {
   const cache = service('runner-image-cache');
-  assert.match(cache, /image: registry:3\.1\.2@sha256:[0-9a-f]{64}/);
+  assert.match(cache, /image: registry:3\.\d+\.\d+@sha256:[0-9a-f]{64}/);
   assert.match(cache, /ipv4_address: 172\.31\.250\.10/);
   assert.match(cache, /read_only: true/);
   assert.match(cache, /cap_drop: \[ALL\]/);

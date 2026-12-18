@@ -11,7 +11,7 @@ name: initpad-dev
 
 services:
   postgres:
-    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    image: postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
     environment:
       POSTGRES_USER: initpad
       POSTGRES_PASSWORD: initpad
@@ -55,7 +55,7 @@ services:
   # S3-compatible object storage for verified build artifacts (ADR-059,
   # ADR-163), the same SeaweedFS gateway as the deploy/ stack.
   s3:
-    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
     command: server -dir=/data -s3 -s3.port=9000 -ip.bind=0.0.0.0 -volume.max=5
     environment:
       AWS_ACCESS_KEY_ID: ${INITPAD_DEV_S3_ACCESS_KEY_ID:-initpad}
@@ -72,7 +72,7 @@ services:
     networks: [platform]
 
   s3-init:
-    image: chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
     depends_on:
       s3: { condition: service_healthy }
     entrypoint:
@@ -147,7 +147,7 @@ services:
   # here over SFTP; the content (per-project symlinks) is served by the nginx
   # service below. The volume is shared with nginx.
   sftp-volume-init:
-    image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    image: alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
     command:
       - /bin/sh
       - -ec
