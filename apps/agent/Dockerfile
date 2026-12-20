@@ -20,7 +20,7 @@ RUN npm ci --omit=dev --workspace @initpad/agent --include-workspace-root=false
 FROM mirror.gcr.io/library/node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 LABEL org.opencontainers.image.title="InitPad Agent"
 LABEL org.opencontainers.image.description="Outbound-only agent for an InitPad Docker target"
-LABEL org.opencontainers.image.version="0.18.0"
+LABEL org.opencontainers.image.version="0.18.1"
 # Installed packages take the fixes Alpine published after the base image
 # (ADR-144). npm, npx, corepack and yarn are build tools with dependencies of
 # their own; the runtime never calls them, so the image does not ship them.
