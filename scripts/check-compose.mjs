@@ -4,7 +4,7 @@
 // writes, and the values install.sh generates. CI, README and CONTRIBUTING all
 // run this one script, so a clean checkout and CI check the same thing.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,13 +23,15 @@ const environment = {
 };
 
 // Remove afterwards exactly what this check created, never an operator's file.
-let created = existsSync(override) ? undefined : override;
-for (let directory = dirname(override); !existsSync(directory); directory = dirname(directory)) {
-  created = directory;
-}
-if (created) {
-  mkdirSync(dirname(override), { recursive: true });
-  writeFileSync(override, 'services: {}\n');
+// mkdirSync returns the first directory it had to create, and the exclusive
+// flag creates the file or fails, so an existing override is never overwritten.
+const createdDirectory = mkdirSync(dirname(override), { recursive: true });
+let created;
+try {
+  writeFileSync(override, 'services: {}\n', { flag: 'wx' });
+  created = createdDirectory ?? override;
+} catch (error) {
+  if (error.code !== 'EEXIST') throw error;
 }
 
 let status = 0;
