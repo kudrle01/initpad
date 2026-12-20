@@ -1,8 +1,8 @@
 # Release readiness a známá omezení
 
-Release baseline tohoto dokumentu je doporučený Agent 0.18.0, odmítnuté
+Release baseline tohoto dokumentu je doporučený Agent 0.18.1, odmítnuté
 release 0.13.0 a 0.14.0 a nejnovější vydaná platforma `initpad-v0.2.49`.
-Agent 0.18.0 a platformy 0.2.36, 0.2.37, 0.2.38, 0.2.40, 0.2.41, 0.2.42,
+Agenti 0.18.0 a 0.18.1 a platformy 0.2.36, 0.2.37, 0.2.38, 0.2.40, 0.2.41, 0.2.42,
 0.2.43, 0.2.44, 0.2.45, 0.2.46, 0.2.47, 0.2.48 a 0.2.49 prošly anonymním auditem. Platformy 0.2.38 (ADR-187) a 0.2.40 (ADR-188 a aktualizace
 závislostí) byly 16. listopadu 2026 povýšeny na stable bez živé acceptance
 aktualizace; kandidát 0.2.39 nebyl povýšen a nahrazuje ho 0.2.40. Platforma
@@ -30,7 +30,7 @@ dev bez úpravy `.env` a porty publikuje jen na loopback a host-gateway. Čistá
 instalace 0.2.37 nasadí dev hned. Oba releasy byly bez přestavění povýšeny na
 stable a znovu prošly anonymním auditem veřejného releasu. Na samostatném hostu naposledy prošla
 živá acceptance platforma `initpad-v0.2.24` (6. listopadu 2026). Agent 0.18.0
-byl 22. listopadu 2026 ověřen v lokálním Docker labu (přímý port nasazení si udržel URL, 132 sond za 27 s bez chyby, migrace z revize 0.17 s jednorázovou mezerou asi 3 s), živá acceptance na hostu zatím neproběhla. Recovery bootstrap z 0.2.9 byl naposledy živě ověřen na 0.2.10.
+byl 22. listopadu 2026 ověřen v lokálním Docker labu (přímý port nasazení si udržel URL, 132 sond za 27 s bez chyby, migrace z revize 0.17 s jednorázovou mezerou asi 3 s), živá acceptance na hostu zatím neproběhla. Agent 0.18.1 (20. prosince 2026) je bezpečnostní vydání s Node.js 26.15.1 (CVE-2026-143945) bez jiné změny zdrojového kódu Agenta; v Docker labu samostatně ověřen nebyl. Recovery bootstrap z 0.2.9 byl naposledy živě ověřen na 0.2.10.
 Dokument současně sleduje novější změny na `main`; ty nejsou automaticky
 součástí digest-pinned image 0.2.24. Proto níže výslovně odděluje vydaný a živě ověřený self-hosted
 profil od post-release mechanismů, které mají automatizované testy, ale teprve
@@ -294,7 +294,7 @@ npm run audit:public-release -- --tag initpad-v0.2.46
 npm run audit:public-release -- --tag initpad-v0.2.49
 npm run audit:public-release -- --tag agent-v0.14.2
 npm run audit:public-release -- --tag agent-v0.14.3
-npm run audit:public-release -- --tag agent-v0.18.0
+npm run audit:public-release -- --tag agent-v0.18.1
 ```
 
 Audit odmítne soukromý repozitář, neúplné nebo nedostupné assets, chybné
