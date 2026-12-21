@@ -13,7 +13,7 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
 
 # FrankenPHP is a production web server; `php -S` is a development tool.
-FROM dunglas/frankenphp:1.14.1-php8.3-alpine@sha256:b5ef57c2de9f02adc6ab1eab10fe1ac7a4c159d0ee6716d434e2f502d2a0f73e AS runtime
+FROM dunglas/frankenphp:1.14.1-php8.3-alpine@sha256:7468bc9d9d463dd33517295d89bd84f0dc6ff389642fedd9c0f33ba675431d65 AS runtime
 ENV APP_ENV=prod \
     APP_DEBUG=0 \
     SERVER_NAME=:8080 \
