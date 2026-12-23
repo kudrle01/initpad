@@ -378,7 +378,7 @@ export class AgentJobsService implements OnModuleInit {
       orderBy: { createdAt: 'desc' },
       take: 10,
     });
-    return rows.map((row) => this.summary(row as JobRow));
+    return rows.map((row) => this.summary(row));
   }
 
   async claim(authorization: string | undefined): Promise<{
