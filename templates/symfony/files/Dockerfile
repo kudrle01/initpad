@@ -1,4 +1,4 @@
-FROM php:8.3-cli-alpine@sha256:c3d0127b2eca76fbbab1ea15f4832b4981a22826f5cccfe0cdc350a4fea02118 AS base
+FROM php:8.3-cli-alpine@sha256:b81219eb5ea552160b50778b391694647dd49b75436365358052e1cbb01359a6 AS base
 COPY --from=composer:2@sha256:d8f6343d3fae98107426bc49163ccad46ef85aabd4a27d80a74401fab4aba332 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 
@@ -13,7 +13,7 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
 
 # FrankenPHP is a production web server; `php -S` is a development tool.
-FROM dunglas/frankenphp:1.14.1-php8.3-alpine@sha256:7468bc9d9d463dd33517295d89bd84f0dc6ff389642fedd9c0f33ba675431d65 AS runtime
+FROM dunglas/frankenphp:1.14.3-php8.3-alpine@sha256:de39e297bd212bed71bf6989653fb9fdfd8576e0c82c21e0a799432d38855e6c AS runtime
 ENV APP_ENV=prod \
     APP_DEBUG=0 \
     SERVER_NAME=:8080 \
