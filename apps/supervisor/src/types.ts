@@ -1,4 +1,4 @@
-export const SUPERVISOR_VERSION = '0.2.50';
+export const SUPERVISOR_VERSION = '0.2.51';
 
 export type UpdateOperationStatus = 'accepted' | 'running' | 'succeeded' | 'failed' | 'rolled-back';
 
