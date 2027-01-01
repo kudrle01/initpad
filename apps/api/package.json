@@ -37,12 +37,12 @@
     "testEnvironment": "node"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1194.0",
-    "@aws-sdk/s3-request-presigner": "^3.1194.0",
-    "@nestjs/common": "^11.2.14",
-    "@nestjs/core": "^11.2.14",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-request-presigner": "^3.1197.0",
+    "@nestjs/common": "^11.2.15",
+    "@nestjs/core": "^11.2.15",
     "@nestjs/jwt": "^11.0.2",
-    "@nestjs/platform-express": "^11.2.14",
+    "@nestjs/platform-express": "^11.2.15",
     "@opentelemetry/api": "^1.10.0",
     "@opentelemetry/exporter-metrics-otlp-proto": "^0.303.0",
     "@opentelemetry/exporter-trace-otlp-proto": "^0.303.0",
@@ -64,13 +64,13 @@
     "dockerode": "^5.0.1",
     "handlebars": "^4.7.10",
     "libsodium-wrappers": "^0.8.4",
-    "nodemailer": "^10.6.8",
+    "nodemailer": "^10.6.11",
     "prisma": "^5.19.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "sigstore": "^4.1.1",
     "ssh2": "^1.15.0",
-    "tar-fs": "^3.1.4",
+    "tar-fs": "^3.1.5",
     "tar-stream": "^3.2.2"
   },
   "devDependencies": {
