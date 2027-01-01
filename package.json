@@ -34,13 +34,13 @@
       "multer": "2.5.0"
     },
     "cacache": {
-      "glob": "14.0.7"
+      "glob": "15.0.21"
     },
     "@tufjs/models": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.33"
     },
-    "glob@>=9.0.0 <14.0.6": "14.0.7",
-    "minimatch@>=7.0.0 <11.0.8": "11.0.10",
+    "glob@>=9.0.0 <15.0.14": "15.0.21",
+    "minimatch@>=7.0.0 <11.0.25": "11.0.33",
     "@nestjs/cli": {
       "typescript": "$typescript"
     }
@@ -49,10 +49,10 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "yaml": "^2.9.1"
   }
 }
