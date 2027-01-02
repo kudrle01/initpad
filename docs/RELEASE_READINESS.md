@@ -1,9 +1,9 @@
 # Release readiness a známá omezení
 
-Release baseline tohoto dokumentu je doporučený Agent 0.18.1, odmítnuté
-release 0.13.0 a 0.14.0 a nejnovější vydaná platforma `initpad-v0.2.50`.
-Agenti 0.18.0 a 0.18.1 a platformy 0.2.36, 0.2.37, 0.2.38, 0.2.40, 0.2.41, 0.2.42,
-0.2.43, 0.2.44, 0.2.45, 0.2.46, 0.2.47, 0.2.48, 0.2.49 a 0.2.50 prošly anonymním auditem. Platformy 0.2.38 (ADR-187) a 0.2.40 (ADR-188 a aktualizace
+Release baseline tohoto dokumentu je doporučený Agent 0.18.2, odmítnuté
+release 0.13.0 a 0.14.0 a nejnovější vydaná platforma `initpad-v0.2.51`.
+Agenti 0.18.0, 0.18.1 a 0.18.2 a platformy 0.2.36, 0.2.37, 0.2.38, 0.2.40, 0.2.41, 0.2.42,
+0.2.43, 0.2.44, 0.2.45, 0.2.46, 0.2.47, 0.2.48, 0.2.49, 0.2.50 a 0.2.51 prošly anonymním auditem. Platformy 0.2.38 (ADR-187) a 0.2.40 (ADR-188 a aktualizace
 závislostí) byly 16. listopadu 2026 povýšeny na stable bez živé acceptance
 aktualizace; kandidát 0.2.39 nebyl povýšen a nahrazuje ho 0.2.40. Platforma
 0.2.41 (brandované HTML šablony transakčních e-mailů) byla 17. listopadu 2026
@@ -22,7 +22,7 @@ projektu jen s produkcí, zalogovaný důvod odmítnutého artefaktu z CI) byly 
 GitHubu, tlačítko pro rerun neúspěšných úloh commitu) byla povýšena tentýž den,
 také bez živé acceptance. Platforma 0.2.47 (všechny joby workflow `ci.yml`
 a kroky každého jobu u commitu) byla povýšena 17. listopadu 2026, rovněž bez
-živé acceptance. Platforma 0.2.48 (ADR-190 a ADR-191 s Agentem 0.18.0) byla povýšena 22. listopadu 2026, rovněž bez živé acceptance. Platforma 0.2.49 (čitelné podtržení adresy prostředí v kartách) byla povýšena tentýž den, také bez živé acceptance. Platforma 0.2.50 (bezpečnostní vydání: Node.js 26.15.1 kvůli CVE-2026-143945, opravené npm závislosti a šablony) byla povýšena 20. prosince 2026 spolu s Agentem 0.18.1, oba bez živé acceptance. Dne 14. listopadu 2026 prošly v lokálním Dockeru živou candidate acceptance
+živé acceptance. Platforma 0.2.48 (ADR-190 a ADR-191 s Agentem 0.18.0) byla povýšena 22. listopadu 2026, rovněž bez živé acceptance. Platforma 0.2.49 (čitelné podtržení adresy prostředí v kartách) byla povýšena tentýž den, také bez živé acceptance. Platforma 0.2.50 (bezpečnostní vydání: Node.js 26.15.1 kvůli CVE-2026-143945, opravené npm závislosti a šablony) byla povýšena 20. prosince 2026 spolu s Agentem 0.18.1, oba bez živé acceptance. Platforma 0.2.51 (bezpečnostní vydání: opravené npm závislosti platformy a šablony NestJS, Django, Laravel, Nette a Symfony) byla povýšena 2. ledna 2027, rovněž bez živé acceptance. Dne 14. listopadu 2026 prošly v lokálním Dockeru živou candidate acceptance
 aktualizace z 0.2.35 tlačítkem **Install update**: `initpad-v0.2.36` za 38 s se
 zachováním dat, identit a workloadů (`after-success` i health-gated
 `fault-rollback`) a `initpad-v0.2.37` za 37 s, po které vestavěný Docker nasadí
@@ -30,7 +30,7 @@ dev bez úpravy `.env` a porty publikuje jen na loopback a host-gateway. Čistá
 instalace 0.2.37 nasadí dev hned. Oba releasy byly bez přestavění povýšeny na
 stable a znovu prošly anonymním auditem veřejného releasu. Na samostatném hostu naposledy prošla
 živá acceptance platforma `initpad-v0.2.24` (6. listopadu 2026). Agent 0.18.0
-byl 22. listopadu 2026 ověřen v lokálním Docker labu (přímý port nasazení si udržel URL, 132 sond za 27 s bez chyby, migrace z revize 0.17 s jednorázovou mezerou asi 3 s), živá acceptance na hostu zatím neproběhla. Agent 0.18.1 (20. prosince 2026) je bezpečnostní vydání s Node.js 26.15.1 (CVE-2026-143945) bez jiné změny zdrojového kódu Agenta; v Docker labu samostatně ověřen nebyl. Recovery bootstrap z 0.2.9 byl naposledy živě ověřen na 0.2.10.
+byl 22. listopadu 2026 ověřen v lokálním Docker labu (přímý port nasazení si udržel URL, 132 sond za 27 s bez chyby, migrace z revize 0.17 s jednorázovou mezerou asi 3 s), živá acceptance na hostu zatím neproběhla. Agent 0.18.1 (20. prosince 2026) je bezpečnostní vydání s Node.js 26.15.1 (CVE-2026-143945) bez jiné změny zdrojového kódu Agenta; v Docker labu samostatně ověřen nebyl. Agent 0.18.2 (2. ledna 2027) je bezpečnostní vydání s opravenými produkčními npm závislostmi bez jiné změny zdrojového kódu Agenta; byl povýšen bez ověření v Docker labu i bez živé acceptance. Platforma 0.2.51 ještě distribuuje Agenta 0.18.1, dvojici 0.18.2 zahrne až další release platformy. Recovery bootstrap z 0.2.9 byl naposledy živě ověřen na 0.2.10.
 Dokument současně sleduje novější změny na `main`; ty nejsou automaticky
 součástí digest-pinned image 0.2.24. Proto níže výslovně odděluje vydaný a živě ověřený self-hosted
 profil od post-release mechanismů, které mají automatizované testy, ale teprve
@@ -291,10 +291,10 @@ npm run audit:public-release -- --tag initpad-v0.2.43
 npm run audit:public-release -- --tag initpad-v0.2.44
 npm run audit:public-release -- --tag initpad-v0.2.45
 npm run audit:public-release -- --tag initpad-v0.2.46
-npm run audit:public-release -- --tag initpad-v0.2.50
+npm run audit:public-release -- --tag initpad-v0.2.51
 npm run audit:public-release -- --tag agent-v0.14.2
 npm run audit:public-release -- --tag agent-v0.14.3
-npm run audit:public-release -- --tag agent-v0.18.1
+npm run audit:public-release -- --tag agent-v0.18.2
 ```
 
 Audit odmítne soukromý repozitář, neúplné nebo nedostupné assets, chybné
